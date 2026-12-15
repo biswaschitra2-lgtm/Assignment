@@ -4,6 +4,10 @@
 
 How can an online learning platform handle exam traffic without paying for peak capacity all year? This case study evaluates Genyo’s 2020 AWS migration and proposes changes to protect student data and keep exams running through infrastructure failures.
 
+[![Diwa Genyo poster showing the proposed AWS architecture, four challenges and validation plan](poster.png)](poster.png)
+
+[Full-size poster](poster.png) · [PDF](Diwa-Genyo.pdf) · [Editable PowerPoint](Diwa-Genyo.pptx)
+
 ## Case at a glance
 
 [The AWS case study](https://aws.amazon.com/solutions/case-studies/diwa-aws-case-study/) describes a migration completed in under two months for a platform serving more than **300,000 learners** in the Philippines. AWS reports estimated savings of about **50%** compared with on-premises infrastructure. Those savings have not been independently verified.
@@ -12,7 +16,7 @@ The proposed design uses **2–3 times normal traffic** as an exam-day planning 
 
 ## Proposed AWS architecture
 
-[![Proposed Genyo architecture with EC2 Auto Scaling, RDS and shared storage across two Availability Zones](genyo-architecture.png)](genyo-architecture.png)
+
 
 Amazon Route 53 directs users to an Application Load Balancer. The load balancer distributes requests across stateless EC2 instances in private subnets in two Availability Zones. Amazon FSx for Windows File Server provides shared storage. Each school group has a primary RDS database and a standby in the other zone.
 
