@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Speaking under pressure · Suchitra Biswas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091528;color:white;font:16px system-ui;display:grid;place-content:center;min-height:100dvh}main{width:min(96vw,calc((100dvh - 135px)*1.7778),1350px)}header,nav{display:flex;align-items:center;justify-content:space-between;gap:6px}header{height:54px;color:#c0d5ee;font-size:clamp(11px,1.5vw,16px)}img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff}nav{height:67px}button{font:inherit;font-size:clamp(13px,2vw,16px);background:#254265;color:white;border:0;padding:10px 14px;border-radius:8px;cursor:pointer}button:last-child{background:#93e8df;color:#061932}button:disabled{opacity:.45;cursor:default}progress{width:100%;display:block;height:5px;accent-color:#67e7d6}output{font-variant-numeric:tabular-nums}
+</style><main><header>Suchitra Biswas · Scholarly Communication<button id="full">Full screen</button></header><img id="slide" alt=""><progress id="bar" max="7"></progress><nav><button id="prev">← Previous</button><output id="count" aria-live="polite"></output><button id="next">Next →</button></nav></main>
+<script>
+const slides=[["assets/cover.png", "I was prepared to speak. Fear stopped me."], ["assets/Slide3.JPG", "How a Class 5 debate changed my confidence"], ["assets/Slide4.JPG", "What I could control in my preparation"], ["assets/Slide5.JPG", "Research on structured practice and body awareness"], ["assets/Slide6.JPG", "Three habits for rehearsal"], ["assets/Slide7.JPG", "Practise speaking under assessment conditions"], ["assets/Slide8.JPG", "References"]];
+let i=0;
+function go(n){i=Math.min(6,Math.max(0,n));slide.src=slides[i][0];slide.alt=slides[i][1];bar.value=i+1;count.textContent=(i+1)+' / 7';prev.disabled=i===0;next.textContent=i===6?'Restart':'Next →'}
+prev.onclick=()=>go(i-1);next.onclick=()=>go((i+1)%7);
+full.hidden=!document.fullscreenEnabled;
+full.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.onfullscreenchange=()=>full.textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+document.onkeydown=e=>{if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1);if(e.key==='Home')go(0);if(e.key==='End')go(6)};
+let start;slide.ontouchstart=e=>start=e.touches[0].clientX;slide.ontouchend=e=>{let d=start-e.changedTouches[0].clientX;if(Math.abs(d)>50)go(i+Math.sign(d))};go(0)
+</script></html>
